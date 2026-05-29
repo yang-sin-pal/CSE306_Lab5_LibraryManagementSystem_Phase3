@@ -70,6 +70,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("ActiveUserOnly", policy => policy.RequireClaim("IsActive", "True"));
+    options.AddPolicy("AdminOrLibrarian", policy => policy.RequireRole("Admin", "Librarian"));
 });
 
 var app = builder.Build();

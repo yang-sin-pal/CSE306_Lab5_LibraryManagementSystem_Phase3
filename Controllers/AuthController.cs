@@ -50,7 +50,6 @@ namespace LibraryManagementSystem.Controllers
                 new Claim("IsActive", user.IsActive.ToString())
             };
 
-            
 
             //Add multiple role claims
             claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));

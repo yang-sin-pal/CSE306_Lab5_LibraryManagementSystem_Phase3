@@ -15,7 +15,7 @@ Run:
 
 User account:
 {
-  "email": "user1@gmail.com",
+  "email": "user@example.com",
   "password": "123456"
 }
 
@@ -24,3 +24,10 @@ Admin account:
   "email": "admin@example.com",
   "password": "123456"
 }
+
+Librarian account:
+{
+  "email": "user2@gmail.com",
+  "password": "123456"
+}
+

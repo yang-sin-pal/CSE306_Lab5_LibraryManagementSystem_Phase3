@@ -1,4 +1,5 @@
 ﻿using LibraryManagementSystem.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,7 @@ namespace LibraryManagementSystem.Controllers
         }
 
         [HttpGet("top-borrowed")]
+        [Authorize(Policy = "AdminOrLibrarian")]
         public async Task<IActionResult> GetTopBorrowedBooks(
             DateTime? fromDate,
             DateTime? toDate,
