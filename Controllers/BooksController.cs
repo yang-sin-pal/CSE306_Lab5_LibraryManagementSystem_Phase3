@@ -1,5 +1,6 @@
 ﻿using LibraryManagementSystem.DTOs;
 using LibraryManagementSystem.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -104,8 +105,9 @@ namespace LibraryManagementSystem.Controllers
                 .ToListAsync();
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Add([FromForm]BookCreateDto dto)
+        [HttpPost("upload")]
+        [Authorize(Policy = "VerifiedEmailOnly")]
+        public async Task<IActionResult> UploadBookFiles([FromForm]BookCreateDto dto)
         {
             // Save images
             string? imagePath = null;
@@ -185,6 +187,7 @@ namespace LibraryManagementSystem.Controllers
 
             return CreatedAtAction(nameof(GetById), new { id = newBook.BookId }, newBook);
         }
+
 
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateById(int id, [FromForm] BookUpdateDto dto)

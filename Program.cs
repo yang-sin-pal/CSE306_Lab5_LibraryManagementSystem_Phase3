@@ -83,6 +83,7 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("AdminOrLibrarian", policy => policy.RequireRole("Admin", "Librarian"));
     options.AddPolicy("MinimumMembership", policy => policy.Requirements.Add(new MinimumMembershipRequirement(30)));
     options.AddPolicy("ManageActiveCategories", policy => policy.RequireRole("Admin").RequireClaim("CanManageCategories", "True"));
+    options.AddPolicy("VerifiedEmailOnly", policy => policy.RequireClaim("EmailVerified", "True"));
 
 });
 

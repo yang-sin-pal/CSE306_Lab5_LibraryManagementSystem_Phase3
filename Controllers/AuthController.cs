@@ -47,7 +47,8 @@ namespace LibraryManagementSystem.Controllers
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Email),
-                new Claim("IsActive", user.IsActive.ToString())
+                new Claim("IsActive", user.IsActive.ToString()),
+                new Claim("EmailVerified", user.IsActive && user.IsDeleted == false ? "True" : "False")
             };
 
 
