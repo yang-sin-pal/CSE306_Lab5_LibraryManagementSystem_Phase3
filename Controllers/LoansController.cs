@@ -1,4 +1,5 @@
 ﻿using LibraryManagementSystem.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -63,6 +64,28 @@ namespace LibraryManagementSystem.Controllers
             {
                 message = "Found it!",
                 data = loan
+            });
+        }
+
+        [HttpGet("history")]
+        [Authorize(Policy = "MinimumMembership")]
+        public async Task<IActionResult> GetLoanHistory()
+        {
+            var email = User.Identity?.Name;
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+            if (user == null)
+            {
+                return NotFound("User not found.");
+            }
+
+            var loans = await _context.Loans
+                .Where(l => l.UserId == user.UserId)
+                .ToListAsync();
+
+            return Ok(new
+            {
+                message = "Found it!",
+                data = loans
             });
         }
 

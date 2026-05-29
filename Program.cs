@@ -1,9 +1,13 @@
+using LibraryManagementSystem.Handlers;
 using LibraryManagementSystem.Models;
+using LibraryManagementSystem.Requirements;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +16,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<LibraryManagementDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnection")));
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(optioins =>
+    {
+        optioins.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
 
 //Add swagger services that support JWT
 builder.Services.AddEndpointsApiExplorer();
@@ -67,10 +75,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddScoped<IAuthorizationHandler, MinimumMemberShipHandler>();
+
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("ActiveUserOnly", policy => policy.RequireClaim("IsActive", "True"));
     options.AddPolicy("AdminOrLibrarian", policy => policy.RequireRole("Admin", "Librarian"));
+    options.AddPolicy("MinimumMembership", policy => policy.Requirements.Add(new MinimumMembershipRequirement(30)));
 });
 
 var app = builder.Build();
