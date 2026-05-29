@@ -82,6 +82,8 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("ActiveUserOnly", policy => policy.RequireClaim("IsActive", "True"));
     options.AddPolicy("AdminOrLibrarian", policy => policy.RequireRole("Admin", "Librarian"));
     options.AddPolicy("MinimumMembership", policy => policy.Requirements.Add(new MinimumMembershipRequirement(30)));
+    options.AddPolicy("ManageActiveCategories", policy => policy.RequireRole("Admin").RequireClaim("CanManageCategories", "True"));
+
 });
 
 var app = builder.Build();

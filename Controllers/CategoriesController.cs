@@ -1,4 +1,5 @@
 ﻿using LibraryManagementSystem.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -48,21 +49,14 @@ namespace LibraryManagementSystem.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add(Category newCategory)
+        [Authorize(Policy = "ManageActiveCategories")]
+        public IActionResult AddCategory([FromBody] Category model)
         {
-            newCategory.CreatedDate = DateTime.Now;
-
-            newCategory.IsActive = true;
-
-            _context.Categories.Add(newCategory);
-
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = newCategory.CategoryId },
-                newCategory);
+            _context.Categories.Add(model);
+            _context.SaveChanges();
+            return Ok(model);
         }
+
 
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateById(int id, Category neededCategory)

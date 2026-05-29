@@ -54,6 +54,10 @@ namespace LibraryManagementSystem.Controllers
             //Add multiple role claims
             claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
 
+            if (user.UserRoles.Any(ur => ur.Role.Name == "Admin"))
+            {
+                claims.Add(new Claim("CanManageCategories", "True"));
+            }
 
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JwtSettings:SecretKey"]));
