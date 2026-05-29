@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BCrypt.Net;
 using LibraryManagementSystem.DTOs;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace LibraryManagementSystem.Controllers
 {
@@ -15,6 +17,16 @@ namespace LibraryManagementSystem.Controllers
         public UsersController(LibraryManagementDbContext context)
         {
             _context = context;
+        }
+
+        [HttpGet("me")]
+        [Authorize]
+        public IActionResult GetMe()
+        {
+            var email = User.Identity?.Name;
+            var roles = User.FindAll(ClaimTypes.Role).Select(r  => r.Value).ToList();
+
+            return Ok(new { email, roles});
         }
 
         [HttpGet("activate")]
