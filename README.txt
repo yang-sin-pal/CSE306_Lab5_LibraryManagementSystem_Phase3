@@ -12,3 +12,15 @@ Run:
 1. Restore database
 2. Update connection string
 3. Run project
+
+User account:
+{
+  "email": "user1@gmail.com",
+  "password": "123456"
+}
+
+Admin account:
+{
+  "email": "admin@example.com",
+  "password": "123456"
+}

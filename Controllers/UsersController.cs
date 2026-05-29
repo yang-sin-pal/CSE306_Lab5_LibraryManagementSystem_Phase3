@@ -5,6 +5,7 @@ using BCrypt.Net;
 using LibraryManagementSystem.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
+using Microsoft.Identity.Client;
 
 namespace LibraryManagementSystem.Controllers
 {
@@ -27,6 +28,17 @@ namespace LibraryManagementSystem.Controllers
             var roles = User.FindAll(ClaimTypes.Role).Select(r  => r.Value).ToList();
 
             return Ok(new { email, roles});
+        }
+
+        [HttpGet("active-users")]
+        [Authorize(Policy = "ActiveUserOnly")]
+        public IActionResult GetActiveUsers()
+        {
+            var users = _context.Users
+                .Where(u => u.IsActive)
+                .ToList();
+
+            return Ok(users);
         }
 
         [HttpGet("activate")]
@@ -60,7 +72,7 @@ namespace LibraryManagementSystem.Controllers
                 return BadRequest("Email already exists.");
             }
 
-            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(request.Password);
+            //string hashedPassword = BCrypt.Net.BCrypt.HashPassword(request.Password);
 
             string activeCode = Guid.NewGuid().ToString();
 
@@ -68,7 +80,7 @@ namespace LibraryManagementSystem.Controllers
             {
                 Fullname = request.Fullname,
                 Email = request.Email,
-                Password = hashedPassword,
+                Password = request.Password,//hashedPassword, if you want to hash
                 Phone = request.Phone,
                 Address = request.Address,
 
@@ -84,6 +96,18 @@ namespace LibraryManagementSystem.Controllers
             };
 
             _context.Users.Add(user);
+
+            await _context.SaveChangesAsync();
+
+            var role = await _context.Roles.FirstOrDefaultAsync(r => r.Name == "User");
+
+            var newUserRole = new UserRole
+            {
+                UserId = user.UserId,
+                RoleId = role.RoleId
+            };
+
+            _context.UserRoles.Add(newUserRole);
 
             await _context.SaveChangesAsync();
 

@@ -46,11 +46,16 @@ namespace LibraryManagementSystem.Controllers
 
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, user.Email)
+                new Claim(ClaimTypes.Name, user.Email),
+                new Claim("IsActive", user.IsActive.ToString())
             };
+
+            
 
             //Add multiple role claims
             claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
+
+
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JwtSettings:SecretKey"]));
 
