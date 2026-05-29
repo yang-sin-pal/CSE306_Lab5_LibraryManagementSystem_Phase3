@@ -24,7 +24,12 @@ public partial class LibraryManagementDbContext : DbContext
     public virtual DbSet<Loan> Loans { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
+
     public virtual DbSet<Carousel> Carousels { get; set; }
+
+    public virtual DbSet<Role> Roles { get; set; }
+
+    public virtual DbSet<UserRole> UserRoles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -132,6 +137,19 @@ public partial class LibraryManagementDbContext : DbContext
             entity.Property(e => e.UpdatedDate).HasColumnType("datetime");
 
         });
+
+        modelBuilder.Entity<UserRole>()
+            .HasKey(ur => new { ur.UserId, ur.RoleId });
+
+        modelBuilder.Entity<UserRole>()
+            .HasOne(ur => ur.User)
+            .WithMany(u => u.UserRoles)
+            .HasForeignKey(ur => ur.UserId);
+
+        modelBuilder.Entity<UserRole>()
+            .HasOne(ur => ur.Role)
+            .WithMany(r => r.UserRoles)
+            .HasForeignKey(ur => ur.RoleId);
 
         OnModelCreatingPartial(modelBuilder);
     }

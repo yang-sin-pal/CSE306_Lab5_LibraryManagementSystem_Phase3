@@ -43,4 +43,5 @@ public partial class User
     public string? Avatar { get; set; }
 
     public virtual ICollection<Loan> Loans { get; set; } = new List<Loan>();
+    public ICollection<UserRole> UserRoles { get; set; } 
 }
