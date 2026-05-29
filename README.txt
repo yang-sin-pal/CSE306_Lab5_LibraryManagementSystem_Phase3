@@ -1,0 +1,14 @@
+Project: Library Management System - Lab 5
+Course: CSW306 Backend Development
+Student: Duong Tan Phat
+Student ID: 2231200138
+
+Requirements:
+- SQL Server
+- .NET 8
+- Restore database using LibraryManagementDB.bak
+
+Run:
+1. Restore database
+2. Update connection string
+3. Run project
